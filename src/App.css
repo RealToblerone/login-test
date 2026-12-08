@@ -198,6 +198,18 @@ body {
   border: 1px solid var(--danger);
 }
 
+.error.warning {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+[data-theme="dark"] .error.warning {
+  color: #fde047;
+  background: #422006;
+  border-color: #f59e0b;
+}
+
 .btn {
   padding: 12px 20px;
   border: none;

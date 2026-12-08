@@ -12,12 +12,12 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-// Check if config appears valid (not demo/placeholder values)
-function isValidConfig(config) {
+// Check if config has required fields (not empty)
+function hasRequiredConfig(config) {
   return config.apiKey &&
          config.projectId &&
-         !config.apiKey.includes('demo') &&
-         !config.apiKey.includes('your_');
+         config.authDomain &&
+         config.appId;
 }
 
 let app = null;
@@ -25,11 +25,12 @@ let auth = null;
 let db = null;
 let firebaseError = null;
 
-if (isValidConfig(firebaseConfig)) {
+if (hasRequiredConfig(firebaseConfig)) {
   try {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
     db = getFirestore(app);
+    console.log('Firebase initialized successfully');
   } catch (err) {
     firebaseError = err;
     console.error('Firebase initialization failed:', err);

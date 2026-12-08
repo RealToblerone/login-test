@@ -12,8 +12,17 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-// Check if config has any values (not empty/undefined)
-function hasAnyConfig(config) {
+// Debug: log config (will show in browser console)
+console.log('Firebase config check:', {
+  hasApiKey: !!firebaseConfig.apiKey,
+  hasProjectId: !!firebaseConfig.projectId,
+  hasAppId: !!firebaseConfig.appId,
+  apiKeyPreview: firebaseConfig.apiKey ? firebaseConfig.apiKey.slice(0, 10) + '...' : 'MISSING',
+  projectIdPreview: firebaseConfig.projectId || 'MISSING'
+});
+
+// Check if config has required fields
+function hasRequiredConfig(config) {
   return config.apiKey && config.projectId && config.appId;
 }
 
@@ -22,7 +31,7 @@ let auth = null;
 let db = null;
 let firebaseError = null;
 
-if (hasAnyConfig(firebaseConfig)) {
+if (hasRequiredConfig(firebaseConfig)) {
   try {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);

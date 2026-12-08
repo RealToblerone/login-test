@@ -12,12 +12,9 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-// Check if config has required fields (not empty)
-function hasRequiredConfig(config) {
-  return config.apiKey &&
-         config.projectId &&
-         config.authDomain &&
-         config.appId;
+// Check if config has any values (not empty/undefined)
+function hasAnyConfig(config) {
+  return config.apiKey && config.projectId && config.appId;
 }
 
 let app = null;
@@ -25,7 +22,7 @@ let auth = null;
 let db = null;
 let firebaseError = null;
 
-if (hasRequiredConfig(firebaseConfig)) {
+if (hasAnyConfig(firebaseConfig)) {
   try {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
@@ -33,10 +30,10 @@ if (hasRequiredConfig(firebaseConfig)) {
     console.log('Firebase initialized successfully');
   } catch (err) {
     firebaseError = err;
-    console.error('Firebase initialization failed:', err);
+    console.error('Firebase initialization failed:', err.message);
   }
 } else {
-  firebaseError = new Error('Firebase not configured. Add valid config to .env.local and GitHub Secrets.');
+  firebaseError = new Error('Firebase not configured. Add valid config to GitHub Secrets (VITE_FIREBASE_*).');
   console.warn(firebaseError.message);
 }
 
